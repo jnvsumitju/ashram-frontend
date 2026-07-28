@@ -8,7 +8,7 @@ const links: { to: string; labelKey: TKey; end?: boolean }[] = [
   { to: '/books', labelKey: 'nav.books' },
   { to: '/videos', labelKey: 'nav.videos' },
   { to: '/events', labelKey: 'nav.events' },
-  { to: '/teachings', labelKey: 'nav.teachings' },
+  { to: '/sadgurus', labelKey: 'nav.sadgurus' },
   { to: '/gallery', labelKey: 'nav.gallery' },
   { to: '/about', labelKey: 'nav.about' },
   { to: '/contact', labelKey: 'nav.contact' },

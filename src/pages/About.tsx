@@ -5,8 +5,10 @@ import type { Page } from '../lib/types'
 import RichText from '../components/RichText'
 import PageHeader from '../components/PageHeader'
 import { Loading } from '../components/states'
+import { useI18n } from '../lib/i18n'
 
 export default function About() {
+  const { t } = useI18n()
   // Admins can author this page in the CMS under the slug "about"; until then we
   // show sensible default copy so the route is never empty.
   const { data, isLoading } = useQuery({
@@ -30,31 +32,23 @@ export default function About() {
 
   return (
     <>
-      <PageHeader title="About" subtitle="Our lineage, mission, and the path we follow." />
+      <PageHeader title={t('about.title')} subtitle={t('about.subtitle')} />
       <div className="mx-auto max-w-3xl space-y-4 px-4 py-12 leading-relaxed text-stone-700">
+        <p>{t('about.body1')}</p>
         <p>
-          Our ashram is a community devoted to peace, selfless service, and the pursuit of
-          self-realization. Rooted in a living spiritual lineage, we offer teachings, retreats, and
-          fellowship to seekers from all walks of life.
-        </p>
-        <p>
-          Explore our{' '}
-          <Link to="/teachings" className="text-saffron-700 underline">
-            teachings
-          </Link>
-          , browse the{' '}
+          {t('about.body2.pre')}
           <Link to="/books" className="text-saffron-700 underline">
-            library
+            {t('about.link.library')}
           </Link>
-          , or join us at an{' '}
+          {t('about.body2.mid2')}
           <Link to="/events" className="text-saffron-700 underline">
-            upcoming event
+            {t('about.link.event')}
           </Link>
-          . To plan a visit or ask a question, please{' '}
+          {t('about.body2.mid3')}
           <Link to="/contact" className="text-saffron-700 underline">
-            reach out
+            {t('about.link.reach')}
           </Link>
-          .
+          {t('about.body2.end')}
         </p>
       </div>
     </>

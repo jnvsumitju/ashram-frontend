@@ -36,18 +36,6 @@ export interface Video {
   publishedAt: string | null
 }
 
-export interface Teaching {
-  id: number
-  slug: string
-  title: string
-  excerpt: string | null
-  body: string | null
-  coverImageUrl: string | null
-  author: string | null
-  tags: string | null
-  publishedAt: string | null
-}
-
 export interface AshramEvent {
   id: number
   slug: string
@@ -77,6 +65,14 @@ export interface Page {
   title: string
   body: string | null
   publishedAt: string | null
+}
+
+export interface Sadguru {
+  id: number
+  name: string
+  description: string | null
+  photoUrl: string
+  sortOrder: number
 }
 
 export interface EventRegistrationRequest {

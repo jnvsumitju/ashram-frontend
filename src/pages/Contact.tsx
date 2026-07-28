@@ -6,11 +6,13 @@ import { apiErrorMessage } from '../lib/errors'
 import { useSettings, settingValue } from '../lib/settings'
 import type { ContactMessageRequest } from '../lib/types'
 import PageHeader from '../components/PageHeader'
+import { useI18n } from '../lib/i18n'
 
 const inputClass =
   'w-full rounded-md border border-stone-300 px-3 py-2 text-stone-800 focus:border-saffron-500 focus:outline-none focus:ring-1 focus:ring-saffron-500'
 
 export default function Contact() {
+  const { t } = useI18n()
   const { data: settings } = useSettings()
   const email = settingValue(settings, 'contact.email')
   const phone = settingValue(settings, 'contact.phone')
@@ -34,16 +36,14 @@ export default function Contact() {
 
   return (
     <>
-      <PageHeader title="Contact" subtitle="Reach out with questions or to plan a visit." />
+      <PageHeader title={t('contact.title')} subtitle={t('contact.subtitle')} />
       <div className="mx-auto max-w-6xl px-4 py-12">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_320px]">
           <div>
             {mutation.isSuccess ? (
               <div className="rounded-lg border border-green-200 bg-green-50 p-6 text-green-800">
-                <h2 className="font-serif text-lg font-semibold">Message sent</h2>
-                <p className="mt-1 text-sm">
-                  Thank you for reaching out. We&apos;ll get back to you soon.
-                </p>
+                <h2 className="font-serif text-lg font-semibold">{t('contact.success.title')}</h2>
+                <p className="mt-1 text-sm">{t('contact.success.body')}</p>
               </div>
             ) : (
               <form
@@ -52,11 +52,13 @@ export default function Contact() {
               >
                 {mutation.isError && (
                   <p className="rounded-md bg-red-50 px-3 py-2 text-sm text-red-600">
-                    {apiErrorMessage(mutation.error, 'Could not send your message. Please try again.')}
+                    {apiErrorMessage(mutation.error, t('contact.error'))}
                   </p>
                 )}
                 <div>
-                  <label className="mb-1 block text-sm font-medium text-stone-600">Name</label>
+                  <label className="mb-1 block text-sm font-medium text-stone-600">
+                    {t('form.name')}
+                  </label>
                   <input
                     className={inputClass}
                     value={name}
@@ -65,7 +67,9 @@ export default function Contact() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-sm font-medium text-stone-600">Email</label>
+                  <label className="mb-1 block text-sm font-medium text-stone-600">
+                    {t('form.email')}
+                  </label>
                   <input
                     type="email"
                     className={inputClass}
@@ -76,7 +80,7 @@ export default function Contact() {
                 </div>
                 <div>
                   <label className="mb-1 block text-sm font-medium text-stone-600">
-                    Subject (optional)
+                    {t('contact.subject')}
                   </label>
                   <input
                     className={inputClass}
@@ -85,7 +89,9 @@ export default function Contact() {
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-sm font-medium text-stone-600">Message</label>
+                  <label className="mb-1 block text-sm font-medium text-stone-600">
+                    {t('form.message')}
+                  </label>
                   <textarea
                     rows={6}
                     className={inputClass}
@@ -99,7 +105,7 @@ export default function Contact() {
                   disabled={mutation.isPending}
                   className="rounded-md bg-saffron-600 px-5 py-2.5 font-medium text-white transition-colors hover:bg-saffron-700 disabled:opacity-60"
                 >
-                  {mutation.isPending ? 'Sending…' : 'Send message'}
+                  {mutation.isPending ? t('contact.sending') : t('contact.send')}
                 </button>
               </form>
             )}
@@ -109,13 +115,13 @@ export default function Contact() {
             <aside>
               <div className="rounded-lg border border-stone-200 bg-white p-6">
                 <h2 className="font-serif text-lg font-semibold text-stone-800">
-                  Reach us directly
+                  {t('contact.direct.title')}
                 </h2>
                 <ul className="mt-3 space-y-3 text-stone-600">
                   {email && (
                     <li>
                       <span className="block text-xs uppercase tracking-wide text-stone-400">
-                        Email
+                        {t('form.email')}
                       </span>
                       <a href={`mailto:${email}`} className="text-saffron-700 hover:underline">
                         {email}
@@ -125,7 +131,7 @@ export default function Contact() {
                   {phone && (
                     <li>
                       <span className="block text-xs uppercase tracking-wide text-stone-400">
-                        Phone
+                        {t('form.phone')}
                       </span>
                       <a href={`tel:${phone}`} className="text-saffron-700 hover:underline">
                         {phone}
@@ -135,7 +141,7 @@ export default function Contact() {
                   {address && (
                     <li>
                       <span className="block text-xs uppercase tracking-wide text-stone-400">
-                        Address
+                        {t('contact.label.address')}
                       </span>
                       <span className="whitespace-pre-wrap">{address}</span>
                     </li>

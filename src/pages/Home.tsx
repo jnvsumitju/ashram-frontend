@@ -1,10 +1,11 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { api, assetUrl } from '../lib/api'
-import type { AshramEvent, Book, Teaching } from '../lib/types'
-import { formatDate, formatDateTime } from '../lib/format'
+import type { AshramEvent, Book } from '../lib/types'
+import { formatDateTime } from '../lib/format'
 import { useSettings, settingValue } from '../lib/settings'
 import { useI18n } from '../lib/i18n'
+import SadguruCarousel from '../components/SadguruCarousel'
 
 function SectionHeader({ title, to, linkLabel }: { title: string; to: string; linkLabel: string }) {
   return (
@@ -31,16 +32,11 @@ export default function Home() {
     queryKey: ['public-events'],
     queryFn: async () => (await api.get<AshramEvent[]>('/public/events')).data,
   })
-  const teachings = useQuery({
-    queryKey: ['public-teachings'],
-    queryFn: async () => (await api.get<Teaching[]>('/public/teachings')).data,
-  })
 
   const now = Date.now()
   const upcoming = (events.data ?? [])
     .filter((e) => new Date(e.startAt).getTime() >= now)
     .slice(0, 3)
-  const latestTeachings = (teachings.data ?? []).slice(0, 3)
   const featuredBooks = (books.data ?? []).slice(0, 4)
 
   return (
@@ -53,10 +49,10 @@ export default function Home() {
           <p className="mx-auto mt-4 max-w-2xl text-lg text-stone-600">{tagline}</p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Link
-              to="/teachings"
+              to="/sadgurus"
               className="rounded-md bg-saffron-600 px-6 py-2.5 font-medium text-white transition-colors hover:bg-saffron-700"
             >
-              {t('home.cta.teachings')}
+              {t('home.cta.sadgurus')}
             </Link>
             <Link
               to="/events"
@@ -69,6 +65,8 @@ export default function Home() {
       </section>
 
       <div className="mx-auto max-w-6xl space-y-16 px-4 py-16">
+        <SadguruCarousel />
+
         {upcoming.length > 0 && (
           <section>
             <SectionHeader
@@ -90,37 +88,6 @@ export default function Home() {
                     {e.title}
                   </h3>
                   {e.location && <p className="mt-1 text-sm text-stone-500">{e.location}</p>}
-                </Link>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {latestTeachings.length > 0 && (
-          <section>
-            <SectionHeader
-              title={t('home.section.teachings')}
-              to="/teachings"
-              linkLabel={t('home.section.teachings.link')}
-            />
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-              {latestTeachings.map((t) => (
-                <Link
-                  key={t.id}
-                  to={`/teachings/${t.slug}`}
-                  className="group rounded-lg border border-stone-200 bg-white p-5 transition-shadow hover:shadow-md"
-                >
-                  <div className="text-xs text-stone-400">
-                    {t.author && <span>{t.author}</span>}
-                    {t.author && t.publishedAt && <span> · </span>}
-                    {t.publishedAt && <span>{formatDate(t.publishedAt)}</span>}
-                  </div>
-                  <h3 className="mt-1 font-serif text-lg font-semibold text-stone-800 group-hover:text-saffron-700">
-                    {t.title}
-                  </h3>
-                  {t.excerpt && (
-                    <p className="mt-2 line-clamp-3 text-sm text-stone-600">{t.excerpt}</p>
-                  )}
                 </Link>
               ))}
             </div>

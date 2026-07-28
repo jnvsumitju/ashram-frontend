@@ -7,8 +7,7 @@ import Videos from './pages/Videos'
 import VideoDetail from './pages/VideoDetail'
 import Events from './pages/Events'
 import EventDetail from './pages/EventDetail'
-import Teachings from './pages/Teachings'
-import TeachingDetail from './pages/TeachingDetail'
+import Sadgurus from './pages/Sadgurus'
 import Gallery from './pages/Gallery'
 import DynamicPage from './pages/DynamicPage'
 import About from './pages/About'
@@ -26,8 +25,7 @@ export default function App() {
         <Route path="videos/:slug" element={<VideoDetail />} />
         <Route path="events" element={<Events />} />
         <Route path="events/:slug" element={<EventDetail />} />
-        <Route path="teachings" element={<Teachings />} />
-        <Route path="teachings/:slug" element={<TeachingDetail />} />
+        <Route path="sadgurus" element={<Sadgurus />} />
         <Route path="gallery" element={<Gallery />} />
         <Route path="about" element={<About />} />
         <Route path="contact" element={<Contact />} />

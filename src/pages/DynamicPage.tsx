@@ -5,8 +5,10 @@ import type { Page } from '../lib/types'
 import RichText from '../components/RichText'
 import PageHeader from '../components/PageHeader'
 import { ErrorState, Loading } from '../components/states'
+import { useI18n } from '../lib/i18n'
 
 export default function DynamicPage() {
+  const { t } = useI18n()
   const { slug } = useParams<{ slug: string }>()
   const { data, isLoading, isError } = useQuery({
     queryKey: ['public-page', slug],
@@ -15,7 +17,7 @@ export default function DynamicPage() {
   })
 
   if (isLoading) return <Loading />
-  if (isError || !data) return <ErrorState label="This page could not be found." />
+  if (isError || !data) return <ErrorState label={t('page.notFound')} />
 
   return (
     <>
