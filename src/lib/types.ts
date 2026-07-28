@@ -13,6 +13,7 @@ export interface Book {
   category: string | null
   categoryHi: string | null
   language: string | null
+  languageHi: string | null
   publishedYear: number | null
   externalUrl: string | null
   pageCount: number
@@ -80,6 +81,19 @@ export interface Page {
   body: string | null
   bodyHi: string | null
   publishedAt: string | null
+}
+
+export interface Banner {
+  id: number
+  imageUrl: string
+  heading: string | null
+  headingHi: string | null
+  subtext: string | null
+  subtextHi: string | null
+  linkUrl: string | null
+  linkLabel: string | null
+  linkLabelHi: string | null
+  sortOrder: number
 }
 
 export interface Sadguru {

@@ -5,6 +5,7 @@ import type { AshramEvent, Book } from '../lib/types'
 import { formatDateTime } from '../lib/format'
 import { useSettings, localizedSetting } from '../lib/settings'
 import { useI18n } from '../lib/i18n'
+import BannerCarousel from '../components/BannerCarousel'
 import SadguruCarousel from '../components/SadguruCarousel'
 
 function SectionHeader({ title, to, linkLabel }: { title: string; to: string; linkLabel: string }) {
@@ -41,6 +42,8 @@ export default function Home() {
 
   return (
     <>
+      <BannerCarousel />
+
       <section className="bg-gradient-to-b from-saffron-50 to-stone-50">
         <div className="mx-auto max-w-6xl px-4 py-24 text-center">
           <h1 className="font-serif text-4xl font-semibold text-stone-800 sm:text-5xl">

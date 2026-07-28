@@ -49,7 +49,9 @@ export default function BookDetail() {
           )}
           <div className="mt-2 flex flex-wrap gap-x-4 text-sm text-stone-400">
             {data.publishedYear && <span>{data.publishedYear}</span>}
-            {data.language && <span>{data.language}</span>}
+            {L(data.language, data.languageHi) && (
+              <span>{L(data.language, data.languageHi)}</span>
+            )}
           </div>
           {L(data.description, data.descriptionHi) && (
             <p className="mt-6 whitespace-pre-wrap text-stone-700">

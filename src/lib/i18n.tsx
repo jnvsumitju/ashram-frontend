@@ -80,6 +80,12 @@ const strings = {
   'sadguru.next': { en: 'Next', hi: 'अगला' },
   'sadguru.goTo': { en: 'Show slide {n}', hi: 'स्लाइड {n} दिखाएँ' },
 
+  // Home banner carousel
+  'banner.carousel': { en: 'Highlights', hi: 'मुख्य झलकियाँ' },
+  'banner.prev': { en: 'Previous slide', hi: 'पिछली स्लाइड' },
+  'banner.next': { en: 'Next slide', hi: 'अगली स्लाइड' },
+  'banner.goTo': { en: 'Show slide {n}', hi: 'स्लाइड {n} दिखाएँ' },
+
   // Books
   'books.title': { en: 'Books', hi: 'पुस्तकें' },
   'books.subtitle': {
