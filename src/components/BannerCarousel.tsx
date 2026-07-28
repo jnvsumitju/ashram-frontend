@@ -13,15 +13,31 @@ function isExternal(url: string): boolean {
   return /^https?:\/\//i.test(url)
 }
 
-function SlideLink({ url, label }: { url: string; label: string }) {
+function SlideLink({
+  url,
+  label,
+  focusable,
+}: {
+  url: string
+  label: string
+  /** Off-screen slides are aria-hidden, so their button must leave the tab order too. */
+  focusable: boolean
+}) {
   const className =
     'inline-block rounded-md bg-saffron-600 px-6 py-2.5 font-medium text-white shadow-sm transition-colors hover:bg-saffron-700'
+  const tabIndex = focusable ? undefined : -1
   return isExternal(url) ? (
-    <a href={url} target="_blank" rel="noopener noreferrer" className={className}>
+    <a
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+      tabIndex={tabIndex}
+    >
       {label}
     </a>
   ) : (
-    <Link to={url} className={className}>
+    <Link to={url} className={className} tabIndex={tabIndex}>
       {label}
     </Link>
   )
@@ -114,7 +130,7 @@ export default function BannerCarousel() {
                       )}
                       {b.linkUrl && linkLabel && (
                         <div className="mt-5">
-                          <SlideLink url={b.linkUrl} label={linkLabel} />
+                          <SlideLink url={b.linkUrl} label={linkLabel} focusable={active} />
                         </div>
                       )}
                     </div>
