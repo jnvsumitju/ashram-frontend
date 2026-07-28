@@ -4,7 +4,7 @@ import { useMutation } from '@tanstack/react-query'
 import { Link } from 'react-router-dom'
 import { api } from '../lib/api'
 import { apiErrorMessage } from '../lib/errors'
-import { useSettings, settingValue } from '../lib/settings'
+import { useSettings, settingValue, localizedSetting } from '../lib/settings'
 import { useI18n } from '../lib/i18n'
 
 function NewsletterSignup() {
@@ -60,12 +60,12 @@ function NewsletterSignup() {
 
 export default function Footer() {
   const { data: settings } = useSettings()
-  const { t } = useI18n()
-  const title = settingValue(settings, 'site.title') ?? 'Ashram'
-  const tagline = settingValue(settings, 'site.tagline')
+  const { t, lang } = useI18n()
+  const title = localizedSetting(settings, 'site.title', lang) ?? 'Ashram'
+  const tagline = localizedSetting(settings, 'site.tagline', lang)
   const email = settingValue(settings, 'contact.email')
   const phone = settingValue(settings, 'contact.phone')
-  const address = settingValue(settings, 'contact.address')
+  const address = localizedSetting(settings, 'contact.address', lang)
   const socials = [
     { label: 'Facebook', url: settingValue(settings, 'social.facebook') },
     { label: 'Instagram', url: settingValue(settings, 'social.instagram') },

@@ -6,7 +6,7 @@ import { EmptyState, ErrorState, Loading } from '../components/states'
 import { useI18n } from '../lib/i18n'
 
 export default function Gallery() {
-  const { t } = useI18n()
+  const { t, L } = useI18n()
   const { data, isLoading, isError } = useQuery({
     queryKey: ['public-gallery'],
     queryFn: async () => (await api.get<GalleryImage[]>('/public/gallery')).data,
@@ -31,18 +31,20 @@ export default function Gallery() {
               >
                 <img
                   src={assetUrl(img.imageUrl)}
-                  alt={img.title ?? t('gallery.alt')}
+                  alt={L(img.title, img.titleHi) || t('gallery.alt')}
                   className="w-full object-cover"
                   loading="lazy"
                 />
-                {(img.title || img.caption) && (
+                {(L(img.title, img.titleHi) || L(img.caption, img.captionHi)) && (
                   <figcaption className="p-3">
-                    {img.title && (
+                    {L(img.title, img.titleHi) && (
                       <div className="font-serif text-sm font-semibold text-stone-800">
-                        {img.title}
+                        {L(img.title, img.titleHi)}
                       </div>
                     )}
-                    {img.caption && <div className="text-sm text-stone-500">{img.caption}</div>}
+                    {L(img.caption, img.captionHi) && (
+                      <div className="text-sm text-stone-500">{L(img.caption, img.captionHi)}</div>
+                    )}
                   </figcaption>
                 )}
               </figure>

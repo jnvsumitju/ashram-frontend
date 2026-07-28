@@ -215,6 +215,19 @@ interface I18nContextValue {
   lang: Lang
   setLang: (lang: Lang) => void
   t: (key: TKey, params?: Params) => string
+  /**
+   * Picks the right variant of an admin-authored (CMS) value: the Hindi text
+   * when the site is in Hindi and a translation exists, otherwise the English
+   * one. Content can therefore be translated gradually without any field
+   * rendering blank.
+   */
+  L: (en?: string | null, hi?: string | null) => string
+}
+
+/** Language-agnostic form of {@link I18nContextValue.L}, for use outside React. */
+export function localized(lang: Lang, en?: string | null, hi?: string | null): string {
+  if (lang === 'hi' && hi != null && hi.trim() !== '') return hi
+  return en ?? ''
 }
 
 const I18nContext = createContext<I18nContextValue | null>(null)
@@ -252,6 +265,7 @@ export function I18nProvider({ children }: { children: ReactNode }) {
         }
         return out
       },
+      L: (en, hi) => localized(lang, en, hi),
     }),
     [lang],
   )

@@ -8,7 +8,7 @@ import { useI18n } from '../lib/i18n'
 
 export default function BookDetail() {
   const { slug } = useParams<{ slug: string }>()
-  const { t } = useI18n()
+  const { t, L } = useI18n()
   const { data, isLoading, isError } = useQuery({
     queryKey: ['public-book', slug],
     queryFn: async () => (await api.get<Book>(`/public/books/${slug}`)).data,
@@ -26,7 +26,7 @@ export default function BookDetail() {
       <div className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-[220px_1fr]">
         <div className="aspect-[3/4] overflow-hidden rounded-lg border border-stone-200 bg-stone-100">
           {data.coverImageUrl ? (
-            <img src={assetUrl(data.coverImageUrl)} alt={data.title} className="h-full w-full object-cover" />
+            <img src={assetUrl(data.coverImageUrl)} alt={L(data.title, data.titleHi)} className="h-full w-full object-cover" />
           ) : (
             <div className="flex h-full items-center justify-center font-serif text-stone-300">
               {t('common.noCover')}
@@ -34,21 +34,27 @@ export default function BookDetail() {
           )}
         </div>
         <div>
-          {data.category && (
+          {L(data.category, data.categoryHi) && (
             <span className="text-xs font-medium uppercase tracking-wide text-saffron-700">
-              {data.category}
+              {L(data.category, data.categoryHi)}
             </span>
           )}
-          <h1 className="mt-1 font-serif text-3xl font-semibold text-stone-800">{data.title}</h1>
-          {data.author && (
-            <p className="mt-2 text-lg text-stone-600">{t('common.by', { author: data.author })}</p>
+          <h1 className="mt-1 font-serif text-3xl font-semibold text-stone-800">
+            {L(data.title, data.titleHi)}
+          </h1>
+          {L(data.author, data.authorHi) && (
+            <p className="mt-2 text-lg text-stone-600">
+              {t('common.by', { author: L(data.author, data.authorHi) })}
+            </p>
           )}
           <div className="mt-2 flex flex-wrap gap-x-4 text-sm text-stone-400">
             {data.publishedYear && <span>{data.publishedYear}</span>}
             {data.language && <span>{data.language}</span>}
           </div>
-          {data.description && (
-            <p className="mt-6 whitespace-pre-wrap text-stone-700">{data.description}</p>
+          {L(data.description, data.descriptionHi) && (
+            <p className="mt-6 whitespace-pre-wrap text-stone-700">
+              {L(data.description, data.descriptionHi)}
+            </p>
           )}
           <div className="mt-8 flex flex-wrap gap-3">
             {data.pageCount > 0 && (

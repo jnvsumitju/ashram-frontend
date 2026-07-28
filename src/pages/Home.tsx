@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import { api, assetUrl } from '../lib/api'
 import type { AshramEvent, Book } from '../lib/types'
 import { formatDateTime } from '../lib/format'
-import { useSettings, settingValue } from '../lib/settings'
+import { useSettings, localizedSetting } from '../lib/settings'
 import { useI18n } from '../lib/i18n'
 import SadguruCarousel from '../components/SadguruCarousel'
 
@@ -20,9 +20,9 @@ function SectionHeader({ title, to, linkLabel }: { title: string; to: string; li
 
 export default function Home() {
   const { data: settings } = useSettings()
-  const { t } = useI18n()
-  const title = settingValue(settings, 'site.title') ?? 'the Ashram'
-  const tagline = settingValue(settings, 'site.tagline') ?? t('home.tagline.default')
+  const { t, L, lang } = useI18n()
+  const title = localizedSetting(settings, 'site.title', lang) ?? 'the Ashram'
+  const tagline = localizedSetting(settings, 'site.tagline', lang) ?? t('home.tagline.default')
 
   const books = useQuery({
     queryKey: ['public-books'],
@@ -85,9 +85,11 @@ export default function Home() {
                     {formatDateTime(e.startAt)}
                   </span>
                   <h3 className="mt-1 font-serif text-lg font-semibold text-stone-800 group-hover:text-saffron-700">
-                    {e.title}
+                    {L(e.title, e.titleHi)}
                   </h3>
-                  {e.location && <p className="mt-1 text-sm text-stone-500">{e.location}</p>}
+                  {L(e.location, e.locationHi) && (
+                    <p className="mt-1 text-sm text-stone-500">{L(e.location, e.locationHi)}</p>
+                  )}
                 </Link>
               ))}
             </div>
@@ -112,7 +114,7 @@ export default function Home() {
                     {b.coverImageUrl ? (
                       <img
                         src={assetUrl(b.coverImageUrl)}
-                        alt={b.title}
+                        alt={L(b.title, b.titleHi)}
                         className="h-full w-full object-cover transition-transform group-hover:scale-105"
                       />
                     ) : (
@@ -123,11 +125,11 @@ export default function Home() {
                   </div>
                   <div className="p-3">
                     <h3 className="font-serif text-sm font-semibold text-stone-800 group-hover:text-saffron-700">
-                      {b.title}
+                      {L(b.title, b.titleHi)}
                     </h3>
-                    {b.author && (
+                    {L(b.author, b.authorHi) && (
                       <p className="mt-0.5 text-xs text-stone-500">
-                        {t('common.by', { author: b.author })}
+                        {t('common.by', { author: L(b.author, b.authorHi) })}
                       </p>
                     )}
                   </div>

@@ -6,7 +6,7 @@ import { EmptyState, ErrorState, Loading } from '../components/states'
 import { useI18n } from '../lib/i18n'
 
 export default function Sadgurus() {
-  const { t } = useI18n()
+  const { t, L } = useI18n()
   const { data, isLoading, isError } = useQuery({
     queryKey: ['public-sadgurus'],
     queryFn: async () => (await api.get<Sadguru[]>('/public/sadgurus')).data,
@@ -31,15 +31,17 @@ export default function Sadgurus() {
               >
                 <img
                   src={assetUrl(s.photoUrl)}
-                  alt={s.name}
+                  alt={L(s.name, s.nameHi)}
                   className="h-48 w-40 flex-none self-center rounded-xl object-cover ring-1 ring-stone-200 sm:self-start"
                   loading="lazy"
                 />
                 <div className="min-w-0">
-                  <h2 className="font-serif text-2xl font-semibold text-stone-800">{s.name}</h2>
-                  {s.description && (
+                  <h2 className="font-serif text-2xl font-semibold text-stone-800">
+                    {L(s.name, s.nameHi)}
+                  </h2>
+                  {L(s.description, s.descriptionHi) && (
                     <p className="mt-2 whitespace-pre-line leading-relaxed text-stone-600">
-                      {s.description}
+                      {L(s.description, s.descriptionHi)}
                     </p>
                   )}
                 </div>

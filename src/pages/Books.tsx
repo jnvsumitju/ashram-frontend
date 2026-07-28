@@ -7,7 +7,7 @@ import { EmptyState, ErrorState, Loading } from '../components/states'
 import { useI18n } from '../lib/i18n'
 
 export default function Books() {
-  const { t } = useI18n()
+  const { t, L } = useI18n()
   const { data, isLoading, isError } = useQuery({
     queryKey: ['public-books'],
     queryFn: async () => (await api.get<Book[]>('/public/books')).data,
@@ -35,7 +35,7 @@ export default function Books() {
                   {book.coverImageUrl ? (
                     <img
                       src={assetUrl(book.coverImageUrl)}
-                      alt={book.title}
+                      alt={L(book.title, book.titleHi)}
                       className="h-full w-full object-cover transition-transform group-hover:scale-105"
                     />
                   ) : (
@@ -45,17 +45,17 @@ export default function Books() {
                   )}
                 </div>
                 <div className="flex flex-1 flex-col p-4">
-                  {book.category && (
+                  {L(book.category, book.categoryHi) && (
                     <span className="mb-1 text-xs font-medium uppercase tracking-wide text-saffron-700">
-                      {book.category}
+                      {L(book.category, book.categoryHi)}
                     </span>
                   )}
                   <h2 className="font-serif text-lg font-semibold text-stone-800 group-hover:text-saffron-700">
-                    {book.title}
+                    {L(book.title, book.titleHi)}
                   </h2>
-                  {book.author && (
+                  {L(book.author, book.authorHi) && (
                     <p className="mt-1 text-sm text-stone-500">
-                      {t('common.by', { author: book.author })}
+                      {t('common.by', { author: L(book.author, book.authorHi) })}
                     </p>
                   )}
                   {book.pageCount > 0 && (

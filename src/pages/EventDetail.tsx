@@ -103,7 +103,7 @@ function RsvpForm({ slug }: { slug: string }) {
 
 export default function EventDetail() {
   const { slug } = useParams<{ slug: string }>()
-  const { t } = useI18n()
+  const { t, L } = useI18n()
   const { data, isLoading, isError } = useQuery({
     queryKey: ['public-event', slug],
     queryFn: async () => (await api.get<AshramEvent>(`/public/events/${slug}`)).data,
@@ -123,29 +123,31 @@ export default function EventDetail() {
       {data.coverImageUrl && (
         <img
           src={assetUrl(data.coverImageUrl)}
-          alt={data.title}
+          alt={L(data.title, data.titleHi)}
           className="mt-6 max-h-80 w-full rounded-lg border border-stone-200 object-cover"
         />
       )}
       <div className="mt-6 grid grid-cols-1 gap-10 lg:grid-cols-[1fr_360px]">
         <div>
-          <h1 className="font-serif text-3xl font-semibold text-stone-800">{data.title}</h1>
+          <h1 className="font-serif text-3xl font-semibold text-stone-800">
+            {L(data.title, data.titleHi)}
+          </h1>
           <dl className="mt-4 space-y-1 text-stone-600">
             <div>
               <span className="font-medium text-stone-800">{t('event.when')}</span>
               {formatDateTime(data.startAt)}
               {data.endAt && <span> – {formatDateTime(data.endAt)}</span>}
             </div>
-            {data.location && (
+            {L(data.location, data.locationHi) && (
               <div>
                 <span className="font-medium text-stone-800">{t('event.where')}</span>
-                {data.location}
+                {L(data.location, data.locationHi)}
               </div>
             )}
           </dl>
-          {data.description && (
+          {L(data.description, data.descriptionHi) && (
             <p className="mt-6 whitespace-pre-wrap leading-relaxed text-stone-700">
-              {data.description}
+              {L(data.description, data.descriptionHi)}
             </p>
           )}
         </div>

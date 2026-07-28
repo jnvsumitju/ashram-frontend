@@ -8,7 +8,7 @@ import { ErrorState, Loading } from '../components/states'
 import { useI18n } from '../lib/i18n'
 
 export default function DynamicPage() {
-  const { t } = useI18n()
+  const { t, L } = useI18n()
   const { slug } = useParams<{ slug: string }>()
   const { data, isLoading, isError } = useQuery({
     queryKey: ['public-page', slug],
@@ -21,9 +21,9 @@ export default function DynamicPage() {
 
   return (
     <>
-      <PageHeader title={data.title} />
+      <PageHeader title={L(data.title, data.titleHi)} />
       <div className="mx-auto max-w-3xl px-4 py-12">
-        {data.body ? <RichText html={data.body} /> : null}
+        {L(data.body, data.bodyHi) ? <RichText html={L(data.body, data.bodyHi)} /> : null}
       </div>
     </>
   )

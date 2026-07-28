@@ -8,7 +8,7 @@ import { useI18n } from '../lib/i18n'
 
 export default function VideoDetail() {
   const { slug } = useParams<{ slug: string }>()
-  const { t } = useI18n()
+  const { t, L } = useI18n()
   const { data, isLoading, isError } = useQuery({
     queryKey: ['public-video', slug],
     queryFn: async () => (await api.get<Video>(`/public/videos/${slug}`)).data,
@@ -30,7 +30,7 @@ export default function VideoDetail() {
           <div className="aspect-video">
             <iframe
               src={embed}
-              title={data.title}
+              title={L(data.title, data.titleHi)}
               className="h-full w-full"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               allowFullScreen
@@ -49,14 +49,18 @@ export default function VideoDetail() {
           </div>
         )}
       </div>
-      {data.category && (
+      {L(data.category, data.categoryHi) && (
         <span className="mt-6 inline-block text-xs font-medium uppercase tracking-wide text-saffron-700">
-          {data.category}
+          {L(data.category, data.categoryHi)}
         </span>
       )}
-      <h1 className="mt-1 font-serif text-2xl font-semibold text-stone-800">{data.title}</h1>
-      {data.description && (
-        <p className="mt-4 whitespace-pre-wrap text-stone-700">{data.description}</p>
+      <h1 className="mt-1 font-serif text-2xl font-semibold text-stone-800">
+        {L(data.title, data.titleHi)}
+      </h1>
+      {L(data.description, data.descriptionHi) && (
+        <p className="mt-4 whitespace-pre-wrap text-stone-700">
+          {L(data.description, data.descriptionHi)}
+        </p>
       )}
     </div>
   )

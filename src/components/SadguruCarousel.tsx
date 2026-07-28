@@ -13,7 +13,7 @@ const AUTO_ADVANCE_MS = 6000
  * Returns nothing when there are none, so the home page degrades gracefully.
  */
 export default function SadguruCarousel() {
-  const { t } = useI18n()
+  const { t, L } = useI18n()
   const { data } = useQuery({
     queryKey: ['public-sadgurus'],
     queryFn: async () => (await api.get<Sadguru[]>('/public/sadgurus')).data,
@@ -63,17 +63,17 @@ export default function SadguruCarousel() {
             >
               <img
                 src={assetUrl(s.photoUrl)}
-                alt={s.name}
+                alt={L(s.name, s.nameHi)}
                 className="h-48 w-40 flex-none rounded-xl object-cover shadow-sm ring-1 ring-stone-200 sm:h-64 sm:w-52"
                 loading="lazy"
               />
               <figcaption className="min-w-0">
                 <h3 className="font-serif text-2xl font-semibold text-stone-800 sm:text-3xl">
-                  {s.name}
+                  {L(s.name, s.nameHi)}
                 </h3>
-                {s.description && (
+                {L(s.description, s.descriptionHi) && (
                   <p className="mt-3 max-w-prose whitespace-pre-line leading-relaxed text-stone-600">
-                    {s.description}
+                    {L(s.description, s.descriptionHi)}
                   </p>
                 )}
               </figcaption>

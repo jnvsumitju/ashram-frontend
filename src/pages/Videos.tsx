@@ -7,7 +7,7 @@ import { EmptyState, ErrorState, Loading } from '../components/states'
 import { useI18n } from '../lib/i18n'
 
 export default function Videos() {
-  const { t } = useI18n()
+  const { t, L } = useI18n()
   const { data, isLoading, isError } = useQuery({
     queryKey: ['public-videos'],
     queryFn: async () => (await api.get<Video[]>('/public/videos')).data,
@@ -35,7 +35,7 @@ export default function Videos() {
                   {video.thumbnailUrl ? (
                     <img
                       src={assetUrl(video.thumbnailUrl)}
-                      alt={video.title}
+                      alt={L(video.title, video.titleHi)}
                       className="h-full w-full object-cover transition-transform group-hover:scale-105"
                     />
                   ) : (
@@ -48,13 +48,13 @@ export default function Videos() {
                   </span>
                 </div>
                 <div className="flex flex-1 flex-col p-4">
-                  {video.category && (
+                  {L(video.category, video.categoryHi) && (
                     <span className="mb-1 text-xs font-medium uppercase tracking-wide text-saffron-700">
-                      {video.category}
+                      {L(video.category, video.categoryHi)}
                     </span>
                   )}
                   <h2 className="font-serif text-lg font-semibold text-stone-800 group-hover:text-saffron-700">
-                    {video.title}
+                    {L(video.title, video.titleHi)}
                   </h2>
                 </div>
               </Link>

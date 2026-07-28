@@ -4,10 +4,14 @@ export interface Book {
   id: number
   slug: string
   title: string
+  titleHi: string | null
   author: string | null
+  authorHi: string | null
   description: string | null
+  descriptionHi: string | null
   coverImageUrl: string | null
   category: string | null
+  categoryHi: string | null
   language: string | null
   publishedYear: number | null
   externalUrl: string | null
@@ -27,11 +31,14 @@ export interface Video {
   id: number
   slug: string
   title: string
+  titleHi: string | null
   description: string | null
+  descriptionHi: string | null
   provider: string
   videoUrl: string
   thumbnailUrl: string | null
   category: string | null
+  categoryHi: string | null
   durationSeconds: number | null
   publishedAt: string | null
 }
@@ -40,8 +47,11 @@ export interface AshramEvent {
   id: number
   slug: string
   title: string
+  titleHi: string | null
   description: string | null
+  descriptionHi: string | null
   location: string | null
+  locationHi: string | null
   startAt: string
   endAt: string | null
   coverImageUrl: string | null
@@ -53,9 +63,12 @@ export interface AshramEvent {
 export interface GalleryImage {
   id: number
   title: string | null
+  titleHi: string | null
   caption: string | null
+  captionHi: string | null
   imageUrl: string
   album: string | null
+  albumHi: string | null
   sortOrder: number
 }
 
@@ -63,14 +76,18 @@ export interface Page {
   id: number
   slug: string
   title: string
+  titleHi: string | null
   body: string | null
+  bodyHi: string | null
   publishedAt: string | null
 }
 
 export interface Sadguru {
   id: number
   name: string
+  nameHi: string | null
   description: string | null
+  descriptionHi: string | null
   photoUrl: string
   sortOrder: number
 }

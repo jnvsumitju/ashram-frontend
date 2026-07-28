@@ -8,6 +8,7 @@ import { EmptyState, ErrorState, Loading } from '../components/states'
 import { useI18n } from '../lib/i18n'
 
 function EventCard({ event }: { event: AshramEvent }) {
+  const { L } = useI18n()
   return (
     <Link
       to={`/events/${event.slug}`}
@@ -17,7 +18,7 @@ function EventCard({ event }: { event: AshramEvent }) {
         <div className="aspect-[2/1] overflow-hidden bg-stone-100">
           <img
             src={assetUrl(event.coverImageUrl)}
-            alt={event.title}
+            alt={L(event.title, event.titleHi)}
             className="h-full w-full object-cover transition-transform group-hover:scale-105"
           />
         </div>
@@ -27,9 +28,11 @@ function EventCard({ event }: { event: AshramEvent }) {
           {formatDateTime(event.startAt)}
         </span>
         <h2 className="mt-1 font-serif text-lg font-semibold text-stone-800 group-hover:text-saffron-700">
-          {event.title}
+          {L(event.title, event.titleHi)}
         </h2>
-        {event.location && <p className="mt-1 text-sm text-stone-500">{event.location}</p>}
+        {L(event.location, event.locationHi) && (
+          <p className="mt-1 text-sm text-stone-500">{L(event.location, event.locationHi)}</p>
+        )}
       </div>
     </Link>
   )

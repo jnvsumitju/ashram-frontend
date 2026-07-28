@@ -3,7 +3,7 @@ import type { FormEvent } from 'react'
 import { useMutation } from '@tanstack/react-query'
 import { api } from '../lib/api'
 import { apiErrorMessage } from '../lib/errors'
-import { useSettings, settingValue } from '../lib/settings'
+import { useSettings, settingValue, localizedSetting } from '../lib/settings'
 import type { ContactMessageRequest } from '../lib/types'
 import PageHeader from '../components/PageHeader'
 import { useI18n } from '../lib/i18n'
@@ -12,11 +12,11 @@ const inputClass =
   'w-full rounded-md border border-stone-300 px-3 py-2 text-stone-800 focus:border-saffron-500 focus:outline-none focus:ring-1 focus:ring-saffron-500'
 
 export default function Contact() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const { data: settings } = useSettings()
   const email = settingValue(settings, 'contact.email')
   const phone = settingValue(settings, 'contact.phone')
-  const address = settingValue(settings, 'contact.address')
+  const address = localizedSetting(settings, 'contact.address', lang)
   const hasContactInfo = email || phone || address
 
   const [name, setName] = useState('')

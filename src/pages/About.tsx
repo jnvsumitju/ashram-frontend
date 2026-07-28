@@ -8,7 +8,7 @@ import { Loading } from '../components/states'
 import { useI18n } from '../lib/i18n'
 
 export default function About() {
-  const { t } = useI18n()
+  const { t, L } = useI18n()
   // Admins can author this page in the CMS under the slug "about"; until then we
   // show sensible default copy so the route is never empty.
   const { data, isLoading } = useQuery({
@@ -22,9 +22,9 @@ export default function About() {
   if (data) {
     return (
       <>
-        <PageHeader title={data.title} />
+        <PageHeader title={L(data.title, data.titleHi)} />
         <div className="mx-auto max-w-3xl px-4 py-12">
-          {data.body ? <RichText html={data.body} /> : null}
+          {L(data.body, data.bodyHi) ? <RichText html={L(data.body, data.bodyHi)} /> : null}
         </div>
       </>
     )

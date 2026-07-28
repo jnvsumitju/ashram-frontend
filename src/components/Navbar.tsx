@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom'
-import { useSettings, settingValue } from '../lib/settings'
+import { useSettings, localizedSetting } from '../lib/settings'
 import { useI18n, type TKey } from '../lib/i18n'
 import LangSwitch from './LangSwitch'
 
@@ -16,8 +16,8 @@ const links: { to: string; labelKey: TKey; end?: boolean }[] = [
 
 export default function Navbar() {
   const { data: settings } = useSettings()
-  const { t } = useI18n()
-  const title = settingValue(settings, 'site.title') ?? 'Ashram'
+  const { t, lang } = useI18n()
+  const title = localizedSetting(settings, 'site.title', lang) ?? 'Ashram'
   return (
     <header className="border-b border-stone-200 bg-white">
       <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4">

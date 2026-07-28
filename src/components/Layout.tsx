@@ -2,13 +2,15 @@ import { useEffect } from 'react'
 import { Outlet } from 'react-router-dom'
 import Navbar from './Navbar'
 import Footer from './Footer'
-import { useSettings, settingValue } from '../lib/settings'
+import { useSettings, localizedSetting } from '../lib/settings'
+import { useI18n } from '../lib/i18n'
 
 function useDocumentMeta() {
   const { data: settings } = useSettings()
+  const { lang } = useI18n()
   useEffect(() => {
-    document.title = settingValue(settings, 'site.title') ?? 'Ashram'
-    const description = settingValue(settings, 'site.description')
+    document.title = localizedSetting(settings, 'site.title', lang) ?? 'Ashram'
+    const description = localizedSetting(settings, 'site.description', lang)
     if (description) {
       let tag = document.querySelector('meta[name="description"]')
       if (!tag) {
@@ -18,7 +20,7 @@ function useDocumentMeta() {
       }
       tag.setAttribute('content', description)
     }
-  }, [settings])
+  }, [settings, lang])
 }
 
 export default function Layout() {
