@@ -18,7 +18,7 @@ const strings = {
   'nav.books': { en: 'Books', hi: 'पुस्तकें' },
   'nav.videos': { en: 'Videos', hi: 'वीडियो' },
   'nav.events': { en: 'Events', hi: 'कार्यक्रम' },
-  'nav.sadgurus': { en: 'Sadgurus', hi: 'सद्गुरु' },
+  'nav.sadgurus': { en: 'Sadgurus', hi: 'सद्‌गुरु' },
   'nav.gallery': { en: 'Gallery', hi: 'गैलरी' },
   'nav.about': { en: 'About', hi: 'परिचय' },
   'nav.contact': { en: 'Contact', hi: 'संपर्क' },
@@ -67,16 +67,16 @@ const strings = {
     en: 'Peace, service, and self-realization. Explore our teachings, books, videos, and events.',
     hi: 'शांति, सेवा और आत्म-साक्षात्कार। हमारे प्रवचन, पुस्तकें, वीडियो और कार्यक्रम देखें।',
   },
-  'home.cta.sadgurus': { en: 'Meet our Sadgurus', hi: 'हमारे सद्गुरु जानें' },
+  'home.cta.sadgurus': { en: 'Meet our Sadgurus', hi: 'हमारे सद्‌गुरु जानें' },
   'home.cta.events': { en: 'Upcoming events', hi: 'आगामी कार्यक्रम' },
   'home.section.events': { en: 'Upcoming events', hi: 'आगामी कार्यक्रम' },
   'home.section.events.link': { en: 'All events', hi: 'सभी कार्यक्रम' },
   'home.section.books': { en: 'From the library', hi: 'पुस्तकालय से' },
   'home.section.books.link': { en: 'All books', hi: 'सभी पुस्तकें' },
-  'home.section.sadgurus': { en: 'Our Sadgurus', hi: 'हमारे सद्गुरु' },
+  'home.section.sadgurus': { en: 'Our Sadgurus', hi: 'हमारे सद्‌गुरु' },
 
   // Sadguru carousel (home)
-  'sadguru.carousel': { en: 'Sadgurus', hi: 'सद्गुरु' },
+  'sadguru.carousel': { en: 'Sadgurus', hi: 'सद्‌गुरु' },
   'sadguru.prev': { en: 'Previous', hi: 'पिछला' },
   'sadguru.next': { en: 'Next', hi: 'अगला' },
   'sadguru.goTo': { en: 'Show slide {n}', hi: 'स्लाइड {n} दिखाएँ' },
@@ -152,12 +152,12 @@ const strings = {
   'event.rsvp.submit': { en: 'Register', hi: 'पंजीकरण करें' },
 
   // Sadgurus (public listing page)
-  'sadgurus.title': { en: 'Sadgurus', hi: 'सद्गुरु' },
+  'sadgurus.title': { en: 'Sadgurus', hi: 'सद्‌गुरु' },
   'sadgurus.subtitle': {
     en: 'The realized masters of our lineage.',
     hi: 'हमारी परंपरा के सिद्ध गुरुजन।',
   },
-  'sadgurus.empty': { en: 'No sadgurus published yet.', hi: 'अभी कोई सद्गुरु प्रकाशित नहीं हुए हैं।' },
+  'sadgurus.empty': { en: 'No sadgurus published yet.', hi: 'अभी कोई सद्‌गुरु प्रकाशित नहीं हुए हैं।' },
 
   // Gallery
   'gallery.title': { en: 'Gallery', hi: 'गैलरी' },
