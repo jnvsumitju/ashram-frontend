@@ -28,6 +28,7 @@ const strings = {
   'common.noCover': { en: 'No cover', hi: 'कवर नहीं' },
   'common.page': { en: 'page', hi: 'पृष्ठ' },
   'common.pages': { en: 'pages', hi: 'पृष्ठ' },
+  'common.pageAlt': { en: 'Page {n}', hi: 'पृष्ठ {n}' },
   'common.loading': { en: 'Loading…', hi: 'लोड हो रहा है…' },
   'common.error': {
     en: 'Something went wrong. Please try again later.',

@@ -1,5 +1,7 @@
 {
   "rewrites": [
+    { "source": "/robots.txt", "destination": "https://api.sanatankuti.in/robots.txt" },
+    { "source": "/sitemap.xml", "destination": "https://api.sanatankuti.in/sitemap.xml" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

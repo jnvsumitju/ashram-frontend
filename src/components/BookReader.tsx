@@ -80,7 +80,7 @@ export default function BookReader({ slug }: { slug: string }) {
           >
             <img
               src={assetUrl(p.imageUrl)}
-              alt={`Page ${p.pageNumber}`}
+              alt={t('common.pageAlt', { n: p.pageNumber })}
               loading="lazy"
               decoding="async"
               className="absolute inset-0 h-full w-full object-contain"
